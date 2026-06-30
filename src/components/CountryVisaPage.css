@@ -1,0 +1,423 @@
+.country-page {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1a1a1a;
+  background-color: #fafafa;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ─── Hero Section ─── */
+.country-page .hero-section {
+  position: relative;
+  height: 480px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  margin: 104px 40px 24px 40px;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: none;
+  padding: 0;
+  width: auto;
+}
+
+.country-page .hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+.country-page .hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.country-page .hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.country-page .hero-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.country-page .check-docs-btn {
+  margin-top: 16px;
+  background: #00ABCF;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.country-page .check-docs-btn:hover {
+  background: #005d80;
+  transform: translateY(-2px);
+}
+
+/* ─── Main Content Layout ─── */
+.content-layout {
+  display: flex;
+  gap: 48px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 0 40px;
+}
+
+.left-column {
+  flex: 1;
+}
+
+.right-column {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timeline-title {
+  margin-top: 48px;
+}
+
+.dot-indicator {
+  width: 10px;
+  height: 10px;
+  background: #00ABCF;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(0, 171, 207, 0.2);
+}
+
+/* ─── Info Grid ─── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.info-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.info-icon.blue-bg { background: #00ABCF; }
+.info-icon.green-bg { background: #10b981; }
+
+.info-item label {
+  font-size: 12px;
+  color: #666;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.info-item p {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: #111;
+}
+
+/* ─── Timeline Selector ─── */
+.timeline-selector {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-option {
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  background: white;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.timeline-option:hover {
+  border-color: #d0d0d0;
+}
+
+.timeline-option.selected {
+  border-color: #00ABCF;
+  background: #fcfcfc;
+  box-shadow: 0 4px 12px rgba(0, 171, 207, 0.08);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.radio-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.timeline-option.selected .radio-circle {
+  border-color: #00ABCF;
+}
+
+.radio-inner {
+  width: 10px;
+  height: 10px;
+  background: #00ABCF;
+  border-radius: 50%;
+}
+
+.timeline-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-details strong {
+  font-size: 16px;
+  color: #111;
+}
+
+.view-timeline {
+  font-size: 13px;
+  color: #00ABCF;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.selected-badge {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: #00ABCF;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.timeline-divider {
+  height: 40px;
+  border-left: 2px dashed #ddd;
+  margin-left: 30px;
+  position: relative;
+}
+
+.faster-badge {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e6f7fa;
+  color: #00ABCF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* ─── Pricing Card ─── */
+.pricing-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 24px;
+}
+
+.pricing-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.guaranteed-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #00ABCF;
+  background: #e6f7fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.faster-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pricing-amount {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.pricing-amount h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.pricing-amount p {
+  font-size: 11px;
+  font-weight: 700;
+  color: #666;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.start-app-btn {
+  width: 100%;
+  background: #00ABCF;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: background 0.2s;
+}
+
+.start-app-btn:hover {
+  background: #005d80;
+}
+
+.fee-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fee-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.fee-label strong {
+  font-size: 14px;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fee-label span {
+  font-size: 12px;
+  color: #888;
+  margin-left: 20px;
+}
+
+.fee-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.fee-divider {
+  height: 1px;
+  background: #eaeaea;
+  margin: 4px 0;
+}
+
+.total-row strong {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.queries-section {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #eaeaea;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.queries-section span {
+  font-size: 13px;
+  color: #666;
+}
+
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,224 @@
+/* ─── Shared Header Controls ─── */
+.control-btn {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.4);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nationality-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-btn {
+  color: #666;
+}
+
+/* ─── Shared Header ─── */
+.shared-header {
+  position: fixed;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  height: 64px;
+  width: calc(100% - 48px);
+  max-width: 1050px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  transition: max-width 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+
+.shared-header.is-scrolling:not(:hover) {
+  max-width: 260px;
+  padding: 0 24px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  transition: opacity 0.6s ease 0.15s;
+  white-space: nowrap;
+}
+
+.shared-header.is-scrolling:not(:hover) .nav-left,
+.shared-header.is-scrolling:not(:hover) .nav-right {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+.logo-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: opacity 0.6s ease 0.15s;
+  white-space: nowrap;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #000;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.nav-link:hover {
+  opacity: 0.6;
+}
+
+.nav-cta {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.nav-cta:hover {
+  opacity: 0.85;
+}
+
+/* ─── Nationality Dropdown ─── */
+.nationality-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  padding: 8px;
+  width: 220px;
+  z-index: 100;
+  border: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nationality-dropdown-header {
+  padding: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.nationality-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f4f4f5;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.nationality-search-input:focus {
+  background: white;
+  border-color: #5d5ae6;
+  box-shadow: 0 0 0 2px rgba(93, 90, 230, 0.1);
+}
+
+.nationality-options-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 4px;
+}
+
+.nationality-options-list::-webkit-scrollbar {
+  width: 4px;
+}
+.nationality-options-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nationality-options-list::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}
+
+.nationality-option {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  transition: background 0.15s;
+  text-align: left;
+}
+
+.nationality-option:hover {
+  background: #f4f4f5;
+}
+
+.nationality-no-results {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+}
+
+.nationality-option img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}

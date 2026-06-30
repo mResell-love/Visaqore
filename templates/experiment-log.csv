@@ -1,0 +1,3 @@
+date,week,owner,experiment,hypothesis,channel,asset_or_url,success_metric,result,decision,next_step
+2026-06-23,1,Linus,Manual DM hook test,People with upcoming France Schengen appointments will ask for a payment link after seeing the 24h file-prep offer,manual dm,docs/gtm/outreach-scripts.md,20 payment-link requests,,,Follow up all warm replies
+2026-06-23,1,Love,Prelaunch paid-flow test,The paid return plus intake plus webhook workflow works before real traffic,local test,npm run test:prelaunch,Fake paid intake creates webhook evidence,passed,ship to live env,Configure Stripe and Make/Zapier
